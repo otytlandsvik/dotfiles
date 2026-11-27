@@ -2,10 +2,12 @@
   pkgs,
   lib,
   config,
-  options,
+  inputs,
+  system,
   ...
 }:
 let
+  unstable-pkgs = import inputs.nixpkgs-unstable { inherit system; };
   python = pkgs.python3;
   fish = lib.getExe config.programs.fish.package;
 
@@ -34,7 +36,7 @@ in
     # Include a python interpreter for omp to use
     package = pkgs.symlinkJoin {
       name = "omp-with-python";
-      paths = [ options.programs.omp.package.default ];
+      paths = [ unstable-pkgs.omp ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/omp --suffix PATH : ${lib.makeBinPath [ python ]}
