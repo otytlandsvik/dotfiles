@@ -78,6 +78,8 @@ in
         # F#
         fsautocomplete = {
           enable = true;
+          # Suffix onto PATH so a devshell's fsautocomplete takes precedence
+          packageFallback = true;
           config = {
             settings.FSharp = {
               TooltipShowDocumentationLink = false;
